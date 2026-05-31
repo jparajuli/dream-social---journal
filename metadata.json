@@ -1,0 +1,6 @@
+{
+  "name": "Dream Social & Journal",
+  "description": "A social network and personal journal to share and analyze sleeping dreams and imagination, featuring AI interpretation, mood tracking, symbol insights, and subconscious analytics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

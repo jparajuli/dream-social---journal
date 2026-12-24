@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lowlight migraine diary</title>
+<meta name="claude:search" content="Landing page for Lowlight, a planned voice migraine diary that turns spoken notes into a one-page summary for a doctor's visit. Visitors play with sample notes, see a sample monthly report, and can reserve a year or join an email list. Dark wine background with a pale paper report. Also a pre-order, waitlist or product launch page.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Say what is happening during a migraine. Get one clear page to take to your doctor.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Young+Serif&display=swap">
+<style>
+/* Dim in both themes on purpose: many visitors will be sensitive to light. */
+:root{color-scheme:dark;--bg:#28131c;--deep:#1c0c13;--lift:#3d1f2b;--ink:#f4e6de;--soft:#d3b8b3;--coral:#ff9379;--paper:#ecdfd3;--type:#2a1720;--line:#c9b5a9}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,4.6vw,52px)}
+h2{font-size:clamp(28px,3.4vw,40px)}
+h3{font-size:18px;margin:0 0 6px}
+p{margin:0;max-width:62ch}
+.band{padding:clamp(36px,5vw,76px) max(5vw,18px)}
+.in{max-width:1180px;margin:auto}
+.two{display:grid;gap:clamp(28px,5vw,72px);align-items:center}
+.soft{color:var(--soft)}
+nav{display:flex;justify-content:space-between;align-items:center;padding:16px max(5vw,18px)}
+nav b{font:400 23px "Young Serif",Georgia,serif}
+a{color:inherit;text-underline-offset:4px}
+nav a{padding:10px 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:10px 24px;border:0;border-radius:99px;background:var(--coral);color:#2a0f12;font:600 17px Figtree,system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.btn:hover{background:#ffab96}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.hero p{margin:20px 0 26px;font-size:19px}
+.hero small{display:block;margin-top:14px;font-size:15px;color:var(--soft)}
+
+/* the demo */
+.demo{background:var(--deep);border-radius:28px;padding:clamp(20px,3vw,32px)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+.tabs button{min-height:44px;padding:8px 16px;border-radius:99px;border:1px solid #7a5360;background:none;color:var(--ink);font:500 15px Figtree,system-ui,sans-serif;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--deep);border-color:var(--ink)}
+.wave{display:flex;align-items:center;gap:4px;height:76px;margin:20px 0 10px}
+.wave i{flex:1;max-width:9px;border-radius:9px;background:var(--coral)}
+blockquote{margin:0;font:400 clamp(20px,2.2vw,25px)/1.35 "Young Serif",Georgia,serif;min-height:5.4em}
+.demo dl{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+.demo dl div{background:var(--lift);border-radius:12px;padding:8px 14px}
+dt{font-size:13px;color:var(--soft)}dd{margin:0;font-weight:600}
+.hero .note{font-size:14px;color:var(--soft);margin:16px 0 0}
+
+/* the report */
+.wine{background:var(--lift)}
+.sheet{background:var(--paper);color:var(--type);padding:clamp(20px,3.4vw,40px);border-radius:4px;box-shadow:0 26px 50px #0007}
+.sheet header{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 20px;border-bottom:2px solid var(--type);padding-bottom:12px}
+.sheet header b{font:400 24px "Young Serif",Georgia,serif}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:20px 0}
+.figs b{display:block;font:400 clamp(36px,5vw,52px)/1 "Young Serif",Georgia,serif}
+.figs span{font-size:14px;line-height:1.3;display:block;margin-top:6px}
+.chart{display:grid;grid-template-columns:repeat(30,minmax(0,1fr));gap:2px;height:120px;align-items:end;border-bottom:1px solid var(--type)}
+.chart i{background:#a8433a;border-radius:2px 2px 0 0;display:block}
+.pills{display:grid;grid-template-columns:repeat(30,minmax(0,1fr));gap:2px;margin-top:6px;height:9px}
+.pills i{background:var(--type);border-radius:9px;max-width:9px;width:100%;height:9px;margin:auto}
+.axis{display:flex;justify-content:space-between;font-size:13px;margin-top:4px}
+.sheet ul{list-style:none;margin:18px 0 0;padding:0}
+.sheet li{border-top:1px solid var(--line);padding:9px 0;font-size:15px}
+.key{font-size:14px;margin-top:8px}
+
+.three{display:grid;gap:28px;margin-top:32px}
+.offer{background:#6b2832;color:var(--ink)}
+.offer .price{font:400 clamp(60px,10vw,116px)/.95 "Young Serif",Georgia,serif}
+.offer form .btn{background:var(--ink)}
+.offer form{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.offer label{display:block;margin-top:28px;font-weight:600}
+.offer input{flex:1 1 220px;min-height:50px;border:2px solid #c98f8c;border-radius:99px;padding:8px 20px;background:#3a151c;color:var(--ink);font:16px Figtree,system-ui,sans-serif}
+.offer input::placeholder{color:#c9a5a0}
+.offer ul{margin:18px 0 24px;padding-left:20px}
+[role=status]{min-height:1.6em;margin-top:10px;font-weight:600}
+footer{background:var(--deep);font-size:15px;color:var(--soft)}
+footer p+p{margin-top:12px}
+@media(min-width:860px){.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.report{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}}
+@media(min-width:680px){.three{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 48px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav><b>Lowlight</b><a href="#reserve">Reserve a place</a></nav>
+
+<main>
+<section class="band hero" style="padding-top:clamp(16px,2.5vw,36px)">
+  <div class="in two">
+    <div>
+      <h1>The migraine diary you can keep with your eyes closed</h1>
+      <p class="soft">Say what's happening in a sentence or two. Lowlight will write it down, then turn the month into one clear page for your doctor.</p>
+      <a class="btn" href="#reserve">Reserve a year for $29</a>
+      <small>Lowlight isn't out yet. We're finding out who wants it before we build it.</small>
+    </div>
+    <div class="demo">
+      <div class="tabs" id="tabs" role="group" aria-label="Sample voice notes"></div>
+      <div class="wave" id="wave" aria-hidden="true"></div>
+      <div aria-live="polite">
+        <blockquote id="said"></blockquote>
+        <dl id="facts"></dl>
+      </div>
+      <p class="note">Sample notes, showing how we plan for it to work.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band wine">
+  <div class="in two report">
+    <div>
+      <h2>One page, ready before the appointment</h2>
+      <p class="soft" style="margin-top:18px">It's hard to remember a month of migraines on the spot. Your page will show how many days you had a headache, how bad they were, and which days you took medication.</p>
+      <p class="soft" style="margin-top:14px">Print it or send it. You'll be able to check and correct every entry first.</p>
+    </div>
+    <article class="sheet" aria-label="Sample monthly summary">
+      <header><b>Headache summary</b><span>November 2026, sample patient</span></header>
+      <div class="figs" id="figs"></div>
+      <div class="chart" id="chart" role="img" aria-label="Pain score for each day in November"></div>
+      <div class="pills" id="pills" aria-hidden="true"></div>
+      <div class="axis"><span>1 Nov</span><span>15 Nov</span><span>30 Nov</span></div>
+      <p class="key">Bar height is the worst pain that day, out of 10. A dot marks a day with medication.</p>
+      <ul id="log"></ul>
+    </article>
+  </div>
+</section>
+
+<section class="band">
+  <div class="in">
+    <h2>What you should know first</h2>
+    <div class="three">
+      <div><h3>What if I can't speak during an attack?</h3><p class="soft">Add it later, by voice or by typing. The entry will show when it was logged and when the attack happened.</p></div>
+      <div><h3>Will it tell me what's causing my migraines?</h3><p class="soft">No. It will keep an accurate record and leave the conclusions to you and your doctor.</p></div>
+      <div><h3>What happens to my recordings?</h3><p class="soft">The plan is to delete the audio once it's written down, and never to sell health data. You'll see the full privacy policy before you record anything.</p></div>
+      <div><h3>What if it never gets built?</h3><p class="soft">Everyone who reserved gets a full refund. You can also ask for your money back at any time before launch.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band offer" id="reserve">
+  <div class="in two">
+    <div>
+      <div class="price">$29</div>
+      <h2 style="margin-top:14px">for your first year</h2>
+    </div>
+    <div>
+      <p>Reserve now and your year starts on launch day, not today.</p>
+      <ul><li>Unlimited voice notes</li><li>A one-page summary every month</li><li>Full refund any time before launch</li></ul>
+      <button class="btn" id="buy" type="button">Reserve for $29</button>
+      <form id="join" novalidate>
+        <label for="email" style="flex-basis:100%">Not ready to pay? Get one email when it launches.</label>
+        <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+        <button class="btn">Tell me</button>
+      </form>
+      <p role="status" id="status"></p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band"><div class="in">
+  <p>Lowlight will be a record-keeping tool. It won't diagnose or treat any condition, and it doesn't replace medical advice.</p>
+  <p>Get emergency help for a sudden, severe headache, or a headache with weakness, confusion, trouble speaking, a stiff neck with fever, or after a head injury.</p>
+  <p id="contact"></p>
+</div></footer>
+
+<script>
+{
+/* SET THESE BEFORE SENDING ANYONE HERE. While blank, nothing is charged or collected. */
+const CHECKOUT_URL = '';   // payment link, e.g. from Stripe
+const FORM_ENDPOINT = '';  // form service URL that accepts a POST with "email"
+const CONTACT = '';        // email address for refunds and questions
+
+const $ = id => document.getElementById(id);
+const notes = [
+  {tab:'3 am, in bed', said:'It’s ten past three. Right side, eight out of ten. I feel sick and the light hurts. Just took a sumatriptan.',
+   facts:{Started:'3:10 am',Pain:'8 of 10',Side:'Right',Symptoms:'Nausea, light sensitivity',Medication:'Sumatriptan, 3:10 am'}},
+  {tab:'At work', said:'Started about one, after lunch. Both sides, a seven. Ibuprofen at two. I had to miss my afternoon meeting.',
+   facts:{Started:'1:00 pm',Pain:'7 of 10',Side:'Both',Medication:'Ibuprofen, 2:00 pm',Missed:'Afternoon meeting'}},
+  {tab:'Next morning', said:'Woke up with it at six. Left side, a six. I saw zigzags first. Sumatriptan at quarter past, and it eased by eight.',
+   facts:{Started:'6:00 am',Pain:'6 of 10',Side:'Left',Symptoms:'Zigzags in vision',Medication:'Sumatriptan, 6:15 am',Eased:'8:00 am'}}
+];
+const show = n => {
+  const d = notes[n];
+  $('tabs').innerHTML = notes.map((x,i)=>`<button type="button" id="note${i}" aria-pressed="${i===n}">${x.tab}</button>`).join('');
+  notes.forEach((_,i)=>$('note'+i).onclick=()=>{show(i);$('note'+i).focus()});
+  $('said').textContent = '“'+d.said+'”';
+  $('facts').innerHTML = Object.entries(d.facts).map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');
+  $('wave').innerHTML = Array.from({length:34},(_,i)=>`<i style="height:${14+Math.abs(Math.sin(i*(1.3+n*.4))*Math.cos(i*.37+n))*86}%"></i>`).join('');
+};
+show(0);
+
+const pain = {3:6,4:4,9:7,10:5,11:3,17:8,18:5,24:6,25:3}, meds = [3,9,10,17,18,24];
+const days = Array.from({length:30},(_,i)=>i+1), scores = Object.values(pain);
+$('figs').innerHTML = [[scores.length,'days with a headache'],[meds.length,'days with medication'],[scores.filter(s=>s>=7).length,'days at 7 or above']]
+  .map(([n,t])=>`<div><b>${n}</b><span>${t}</span></div>`).join('');
+$('chart').innerHTML = days.map(d=>pain[d]?`<i style="grid-column:${d};height:${pain[d]*10}%"></i>`:'').join('');
+$('pills').innerHTML = meds.map(d=>`<i style="grid-column:${d}"></i>`).join('');
+$('log').innerHTML = ['<b>9 Nov</b>, both sides, 7 of 10. Ibuprofen. Missed work meeting.','<b>17 Nov</b>, right side, 8 of 10. Nausea, light sensitivity. Sumatriptan.','<b>24 Nov</b>, left side, 6 of 10. Zigzags in vision first. Sumatriptan, eased in 2 hours.']
+  .map(t=>`<li>${t}</li>`).join('');
+
+const say = t => $('status').textContent = t;
+$('buy').onclick = () => CHECKOUT_URL ? location.assign(CHECKOUT_URL) : say('This is a preview, so payments aren’t switched on. You haven’t been charged.');
+$('join').onsubmit = async e => {
+  e.preventDefault();
+  if (!$('email').value.trim() || !$('email').checkValidity()) { say('Please enter a valid email address.'); return $('email').focus(); }
+  if (!FORM_ENDPOINT) return say('This is a preview, so your email wasn’t saved.');
+  say('Sending…');
+  try {
+    const r = await fetch(FORM_ENDPOINT,{method:'POST',headers:{Accept:'application/json'},body:new FormData($('join'))});
+    if (!r.ok) throw 0;
+    $('join').reset(); say('Done. We’ll email you once, when it launches.');
+  } catch { say('That didn’t go through. Please try again.'); }
+};
+if (CONTACT) $('contact').textContent = 'Questions or refunds: ' + CONTACT;
+const hot = window.claude?.hot;
+hot?.snapshot?.(()=>({email:$('email').value}));
+hot?.ready?.(d=>{ if (d?.email) $('email').value = d.email; });
+}
+</script>
+</body>
+</html>
